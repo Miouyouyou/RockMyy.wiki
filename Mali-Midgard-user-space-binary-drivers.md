@@ -1,3 +1,7 @@
+# License of this document
+
+[CC0](https://creativecommons.org/choose/zero/)
+
 # Purpose of this document
 
 Understand how to use the Mali user space drivers on Linux. This article is targeted to people using my kernel integrating the Mali GPL kernel-space drivers.
