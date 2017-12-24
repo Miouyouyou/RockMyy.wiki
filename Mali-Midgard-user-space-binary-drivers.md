@@ -20,7 +20,7 @@ The best way to test the Mali user-space drivers is to :
 
 ```bash
 sudo chmod 0666 /dev/mali0
-sudo apt install libjpeg-dev libpng-dev pkg-config libudev-dev libdrm-dev libegl1-mesa-dev libgles2-mesa-dev
+sudo apt install libjpeg-dev libpng-dev pkg-config libudev-dev libdrm-dev libegl1-mesa-dev libgles2-mesa-dev libgbm-dev
 git clone --depth 1 https://github.com/glmark2/glmark2
 cd glmark2
 ./waf configure --with-flavors=drm-glesv2
