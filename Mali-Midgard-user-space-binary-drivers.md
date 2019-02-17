@@ -54,14 +54,14 @@ The Mali Midgard user-space binary drivers are built into one library that provi
 We'll call this library `libmali.so` here.
 
 ```bash
-wget https://github.com/rockchip-linux/libmali/raw/rockchip/lib/arm-linux-gnueabihf/libmali-midgard-t76x-r14p0-r1p0-wayland.so -O libmali.so
+wget https://github.com/rockchip-linux/libmali/raw/29mirror/lib/arm-linux-gnueabihf/libmali-midgard-t76x-r14p0-r0p0-wayland.so -O libmali.so
 ```
 
 Now, you can expect every standard OpenGL ES program to look up for library names like `libEGL.so`, `libGLESv2.so`, ...; And expect them to never look for a `libmali.so` library. Ain't gonna happen.
 So, in order to force these programs to use `libmali.so` while looking for `libEGL.so` and `libGLESv2.so` is to generate symlinks named `libEGL.so` and `libGLESv2.so` and point them to `libmali.so`.
 
 ```bash
-for file_to_link in libGLESv1_CM.so{,.1} libGLESv2.so{,.2} libEGL.so{,.1} libgbm.so{,.1,.1.0.0} libOpenCL.so{,.1,.1.0.0}; do ln -s libmali.so $file_to_link; done
+for file_to_link in libGLESv1_CM.so{,.1,.1.0.0} libGLESv2.so{,.2,.2.0.0} libEGL.so{,.1,.1.0.0} libgbm.so{,.1,.1.0.0} libOpenCL.so{,.1,.1.0.0} libwayland-egl.so{,.1,.1.0.0}; do ln -s libmali.so "$PWD/$file_to_link"; done
 ```
 
 But that's not all. By default, your system is configured to look for libraries in a specific set of folder, notably `/lib`, `/usr/lib`, `/usr/local/lib`, ...
